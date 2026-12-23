@@ -623,11 +623,23 @@
     color:var(--ink);
     cursor:pointer;
   }
+  .field-note{
+    margin-top:0.7rem;
+    font-size:1rem;
+    font-style:italic;
+    line-height:1.5;
+    color:var(--navy-2);
+  }
   .radio-opt input{
     accent-color:var(--navy-2);
     width:16px; height:16px;
     cursor:pointer;
   }
+  .radio-opt--disabled,
+  .radio-opt--disabled input{
+    cursor:not-allowed;
+  }
+  .radio-opt--disabled{ opacity:0.4; }
   .rsvp-form .rsvp-btn{
     width:100%;
     text-align:center;
@@ -826,9 +838,10 @@
     <div class="field">
       <label>Will you be bringing your plus one?</label>
       <div class="radio-row">
-        <label class="radio-opt"><input type="radio" name="plusOne" value="Yes" required> Yes</label>
-        <label class="radio-opt"><input type="radio" name="plusOne" value="No" required> No</label>
+        <label class="radio-opt radio-opt--disabled"><input type="radio" name="plusOne" value="Yes" required disabled aria-describedby="plusOneNote"> Yes</label>
+        <label class="radio-opt"><input type="radio" name="plusOne" value="No" required checked aria-describedby="plusOneNote"> No</label>
       </div>
+      <div class="field-note" id="plusOneNote">As we've finalised our seating arrangements, please kindly contact Poch or Fern if you would like to bring a plus one.</div>
     </div>
 
     <div class="field plus-one-name" id="plusOneNameField" hidden>
